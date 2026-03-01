@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/Src/">
+    <Project Path="../ClassLibrary2/Application.csproj" Id="5c13798d-69e9-4d02-905e-40113042fddf" />
+    <Project Path="../ClassLibrary3/Domain.csproj" Id="a8ea7936-9d37-4164-af5f-0e0045da84db" />
+    <Project Path="../Inf/Infastructure.csproj" Id="b5c272ff-1d89-4bb7-aa3b-c630fc60b495" />
+    <Project Path="Gamar/Gamar.csproj" />
+    <Project Path="GamerTest/GamerTest.csproj" />
+  </Folder>
+  <Folder Name="/Src/_claude/">
+    <File Path="CLAUDE.md" />
+    <File Path="FEATURES.md" />
+    <File Path="PLAND.md" />
+  </Folder>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+</Solution>

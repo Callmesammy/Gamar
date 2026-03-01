@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  # SQL Server Database
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:latest
+    container_name: gamar-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "YourStrongPassword123!"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    networks:
+      - gamar-network
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P 'YourStrongPassword123!' -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Gamar API
+  gamar:
+    image: ${DOCKER_REGISTRY-}gamar
+    container_name: gamar-api
+    build:
+      context: .
+      dockerfile: Gamar/Dockerfile
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=GamarDB;User Id=sa;Password=YourStrongPassword123!;TrustServerCertificate=true;"
+      JwtSettings__SecretKey: "your-super-secret-jwt-key-docker-environment"
+      JwtSettings__Issuer: "GamarAPI"
+      JwtSettings__Audience: "GamarAPIUsers"
+      JwtSettings__ExpirationMinutes: "60"
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ASPNETCORE_HTTPS_PORTS: "8081"
+    ports:
+      - "5001:8080"
+      - "5002:8081"
+    networks:
+      - gamar-network
+    restart: on-failure
+
+volumes:
+  sqlserver-data:
+    driver: local
+
+networks:
+  gamar-network:
+    driver: bridge

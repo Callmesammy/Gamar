@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" Sdk="Microsoft.Docker.Sdk">
+  <PropertyGroup Label="Globals">
+    <ProjectVersion>2.1</ProjectVersion>
+    <DockerTargetOS>Linux</DockerTargetOS>
+    <ProjectGuid>81dded9d-158b-e303-5f62-77a2896d2a5a</ProjectGuid>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="APPLICATION_LAYER_COMPLETE.md" />
+    <None Include="APPLICATION_LAYER_READY.md" />
+    <None Include="BUILD_FIXES_APPLIED.md" />
+    <None Include="CLOSE_VS_COMPLETELY.md" />
+    <None Include="COPY_PASTE_GUIDE.md" />
+    <None Include="DEPENDENCY_INJECTION_COMPLETE.md" />
+    <None Include="DEPENDENCY_INJECTION_SETUP.md" />
+    <None Include="DEPLOYMENT_READY.md" />
+    <None Include="docker-compose.override.yml">
+      <DependentUpon>docker-compose.yml</DependentUpon>
+    </None>
+    <None Include="docker-compose.yml" />
+    <None Include=".dockerignore" />
+    <None Include="DOMAIN_LAYER_COMPLETE.md" />
+    <None Include="DOMAIN_LAYER_SETUP.md" />
+    <None Include="FILE_STRUCTURE_CHECKLIST.md" />
+    <None Include="FINAL_STATUS_REPORT.md" />
+    <None Include="IDE_CLOSE_REQUIRED.md" />
+    <None Include="INFRASTRUCTURE_LAYER_COMPLETE.md" />
+    <None Include="MANUAL_PROJECT_FILES_UPDATE.md" />
+    <None Include="PROJECT_PROGRESS.md" />
+    <None Include="PROJECT_STATUS_SUMMARY.md" />
+    <None Include="README.md" />
+    <None Include="START_HERE.md" />
+    <None Include="VERIFICATION_COMPLETE.md" />
+  </ItemGroup>
+</Project>
