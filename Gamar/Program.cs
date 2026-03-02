@@ -12,6 +12,7 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 var jwtSettings = new JwtSettings();
 builder.Configuration.GetSection("JwtSettings").Bind(jwtSettings);
 builder.Services.AddSingleton(jwtSettings);
+builder.Services.AddSwaggerGen();
 
 // Add Application and Infrastructure services
 builder.Services.AddApplicationServices();
